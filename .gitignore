@@ -1,0 +1,22 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.userprefs
+*.DotSettings.user
+
+## IDE
+.vs/
+.vscode/
+.idea/
+*.sln.docstates
+
+## NuGet
+*.nupkg
+*.snupkg
+
+## Build
+[Dd]ebug/
+[Rr]elease/

@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net9.0;net10.0</TargetFrameworks>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>McpManifest</RootNamespace>
+
+    <!-- Package metadata -->
+    <PackageId>McpManifest</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>mcp-manifest</Authors>
+    <Description>Client SDK for discovering and parsing mcp-manifest.json files. Implements the mcp-manifest.dev autodiscovery protocol.</Description>
+    <PackageLicenseExpression>CC0-1.0</PackageLicenseExpression>
+    <PackageProjectUrl>https://mcp-manifest.dev</PackageProjectUrl>
+    <RepositoryUrl>https://git.marketally.com/mcp-manifest/sdk-dotnet</RepositoryUrl>
+    <PackageTags>mcp;manifest;model-context-protocol;autodiscovery</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+
+    <!-- Library, not a tool -->
+    <PackAsTool>false</PackAsTool>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>
