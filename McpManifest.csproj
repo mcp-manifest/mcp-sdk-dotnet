@@ -10,11 +10,14 @@
     <!-- Package metadata -->
     <PackageId>McpManifest</PackageId>
     <Version>0.1.0</Version>
-    <Authors>mcp-manifest</Authors>
+    <Authors>David H. Friedel Jr.</Authors>
+    <Company>MarketAlly Pte Ltd</Company>
+    <Copyright>Copyright © 2026 David H Friedel Jr.</Copyright>
     <Description>Client SDK for discovering and parsing mcp-manifest.json files. Implements the mcp-manifest.dev autodiscovery protocol.</Description>
-    <PackageLicenseExpression>CC0-1.0</PackageLicenseExpression>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <PackageProjectUrl>https://mcp-manifest.dev</PackageProjectUrl>
     <RepositoryUrl>https://git.marketally.com/mcp-manifest/sdk-dotnet</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
     <PackageTags>mcp;manifest;model-context-protocol;autodiscovery</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
 
@@ -25,6 +28,7 @@
 
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="\" />
+    <None Include="NOTICE" Pack="true" PackagePath="\" />
   </ItemGroup>
 
 </Project>

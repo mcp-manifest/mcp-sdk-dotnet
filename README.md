@@ -106,4 +106,4 @@ var result = await McpManifestDiscovery.DiscoverAsync("example.com", httpClient)
 
 ## License
 
-CC0 1.0 -- Public domain.
+Apache-2.0 — see [LICENSE](LICENSE) for the full license text and [NOTICE](NOTICE) for attribution.
