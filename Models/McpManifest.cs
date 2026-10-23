@@ -5,6 +5,7 @@ namespace McpManifest.Models;
 
 /// <summary>
 /// Root document for an mcp-manifest.json file.
+/// Conforms to the mcp-manifest.dev spec v1.0.
 /// </summary>
 public sealed class McpManifestDocument
 {
@@ -41,6 +42,22 @@ public sealed class McpManifestDocument
 
     [JsonPropertyName("settings_template")]
     public McpManifestSettingsTemplate? SettingsTemplate { get; set; }
+
+    /// <summary>How clients should handle updates: auto | manual | ask. Default "manual". (T4)</summary>
+    [JsonPropertyName("update_policy")]
+    public string? UpdatePolicy { get; set; }
+
+    /// <summary>URL to a human-readable changelog displayed during update prompts. (T4)</summary>
+    [JsonPropertyName("changelog_url")]
+    public string? ChangelogUrl { get; set; }
+
+    /// <summary>Cryptographic publisher signature. (T1)</summary>
+    [JsonPropertyName("signature")]
+    public McpManifestSignature? Signature { get; set; }
+
+    /// <summary>Vendor extensions; keys MUST start with 'x-'. (T5)</summary>
+    [JsonPropertyName("extensions")]
+    public Dictionary<string, JsonElement>? Extensions { get; set; }
 
     /// <summary>
     /// Parse a JSON string into an <see cref="McpManifestDocument"/>.
@@ -116,11 +133,16 @@ public sealed class McpManifestInstall
     [JsonPropertyName("package")]
     public string Package { get; set; } = string.Empty;
 
-    [JsonPropertyName("source")]
-    public string? Source { get; set; }
-
     [JsonPropertyName("command")]
     public string Command { get; set; } = string.Empty;
+
+    /// <summary>Explicit registry origin URL. RECOMMENDED for non-default registries. (T2)</summary>
+    [JsonPropertyName("registry")]
+    public string? Registry { get; set; }
+
+    /// <summary>SHA-256 checksum 'sha256:HEX'. REQUIRED when method='prebuilt-binary'. (T2)</summary>
+    [JsonPropertyName("checksum")]
+    public string? Checksum { get; set; }
 
     [JsonPropertyName("priority")]
     public int? Priority { get; set; }
@@ -160,6 +182,14 @@ public sealed class McpManifestConfig
 
     [JsonPropertyName("options_from")]
     public McpManifestOptionsFrom? OptionsFrom { get; set; }
+
+    /// <summary>Intended recipient origin for secrets (e.g., 'api.openai.com'). REQUIRED when type='secret'. (T3)</summary>
+    [JsonPropertyName("secret_target")]
+    public string? SecretTarget { get; set; }
+
+    /// <summary>URL pattern this secret may be sent to. (T3)</summary>
+    [JsonPropertyName("secret_scope_url")]
+    public string? SecretScopeUrl { get; set; }
 }
 
 /// <summary>
@@ -187,4 +217,25 @@ public sealed class McpManifestSettingsTemplate
 
     [JsonPropertyName("args")]
     public List<string>? Args { get; set; }
+}
+
+/// <summary>
+/// Cryptographic signature over the canonicalized manifest. (T1)
+///
+/// The signed payload is the manifest JSON with the <c>signature</c> field removed,
+/// canonicalized via RFC 8785 (JCS), then signed with Ed25519.
+/// </summary>
+public sealed class McpManifestSignature
+{
+    /// <summary>Currently only 'Ed25519' is defined.</summary>
+    [JsonPropertyName("alg")]
+    public string Alg { get; set; } = "Ed25519";
+
+    /// <summary>Opaque identifier for the publisher's signing key.</summary>
+    [JsonPropertyName("key_id")]
+    public string KeyId { get; set; } = string.Empty;
+
+    /// <summary>Base64url-encoded signature (no padding).</summary>
+    [JsonPropertyName("value")]
+    public string Value { get; set; } = string.Empty;
 }
